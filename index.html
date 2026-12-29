@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KinetiCodec — Local Universal Media &amp; Audio Batch Transcoder | Created by Lucas Brito Maia &amp; Lukie Labs</title>
+  <meta name="description" content="Zero-upload browser media, image, SVG, and RIFF WAV audio batch converter with pure-JS CRC32 ZIP archive export. Created by Lucas Brito Maia & Lukie Labs." />
+  <meta name="author" content="Lucas Brito Maia & Lukie Labs" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="ll-topbar">
+    <div class="ll-brand">
+      <a class="ll-hub-link" href="../index.html">← Lukie Labs Hub</a>
+      <img src="./assets/icon.svg" alt="KinetiCodec Logo" width="28" height="28" style="border-radius:6px;" />
+      <span class="ll-proj-id">#003 // KINETICODEC</span>
+    </div>
+    <div class="ll-author-tag">
+      <span>Created by <strong>Lucas Brito Maia &amp; Lukie Labs</strong></span>
+      <span>•</span>
+      <a href="https://lukie.com.br" target="_blank" rel="noopener">lukie.com.br</a>
+      <span>•</span>
+      <a href="https://linkedin.com/in/lucasbritomaia" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </header>
+
+  <main class="ll-shell">
+    <section class="ll-hero">
+      <div>
+        <h1>KinetiCodec Local Media &amp; Audio Transcoder</h1>
+        <p class="ll-hero-sub">
+          Unlimited client-side image, vector SVG, and PCM WAV audio batch conversion with built-in binary CRC32 ZIP packaging. Zero daily file quotas and zero server uploads.
+        </p>
+      </div>
+      <div class="ll-telemetry-strip">
+        <div class="ll-readout">Queue Jobs: <span id="kc-count" class="val">0</span></div>
+        <div class="ll-readout">Byte Delta: <span id="kc-savings" class="val">0%</span></div>
+      </div>
+    </section>
+
+    <div class="kc-layout">
+      <section class="ll-panel" aria-label="Transcoding parameters">
+        <div class="ll-panel-head">
+          <h2 class="ll-panel-title">Codec &amp; Output Profile</h2>
+        </div>
+        <div class="ll-panel-body" style="display:flex; flex-direction:column; gap:0.9rem;">
+          <label class="kc-dropzone" for="kc-file-input">
+            <div style="font-family:var(--font-display); font-weight:600; color:var(--ink-primary);">Drop Images, SVGs, or Audio Files</div>
+            <div style="font-size:0.78rem; color:var(--ink-muted); margin-top:0.25rem;">PNG, JPG, WebP, SVG, WAV, MP3, OGG</div>
+            <input id="kc-file-input" type="file" multiple accept="image/*,audio/*,.svg" hidden />
+          </label>
+          <button id="kc-seed-btn" class="ll-btn" type="button">Load 4 Sample Media &amp; Audio Assets</button>
+
+          <div>
+            <label class="ll-label" for="kc-img-format">Target Image Format</label>
+            <select id="kc-img-format" class="ll-select">
+              <option value="image/webp">WebP (High Compression)</option>
+              <option value="image/png">PNG (Lossless RGBA)</option>
+              <option value="image/jpeg">JPEG (Universal Photo)</option>
+            </select>
+          </div>
+          <div>
+            <label class="ll-label" for="kc-quality">Compression Quality: <span id="kc-quality-val">82%</span></label>
+            <input id="kc-quality" type="range" min="20" max="100" value="82" style="width:100%; accent-color:var(--accent-cyan);" />
+          </div>
+          <div>
+            <label class="ll-label" for="kc-max-width">Max Image Width (px)</label>
+            <input id="kc-max-width" class="ll-input ll-mono" type="number" min="128" max="4096" value="1600" />
+          </div>
+          <div>
+            <label class="ll-label" for="kc-wav-rate">Audio WAV Target Sample Rate</label>
+            <select id="kc-wav-rate" class="ll-select">
+              <option value="16000">16,000 Hz Mono (Voice / Podcast Compact)</option>
+              <option value="22050">22,050 Hz Mono (Balanced Broadcast)</option>
+              <option value="44100">44,100 Hz (Studio PCM 16-bit)</option>
+            </select>
+          </div>
+          <button id="kc-run-all" class="ll-btn ll-btn-primary" type="button">Transcode Entire Queue</button>
+          <button id="kc-download-zip" class="ll-btn ll-btn-emerald" type="button">Download All as .ZIP Archive ↓</button>
+        </div>
+      </section>
+
+      <section class="ll-panel" aria-label="Batch transcode queue">
+        <div class="ll-panel-head">
+          <h2 class="ll-panel-title">Local Batch Queue &amp; Binary Output Inspector</h2>
+          <button id="kc-clear-btn" class="ll-btn ll-btn-danger" type="button" style="padding:0.32rem 0.65rem; font-size:0.74rem;">Clear Queue</button>
+        </div>
+        <div class="ll-panel-body">
+          <div id="kc-queue-list" class="kc-queue"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="ll-footer">
+    <div><strong>KinetiCodec</strong> — Created by <strong>Lucas Brito Maia &amp; Lukie Labs</strong>. Local Binary Media &amp; ZIP Engine.</div>
+    <div>
+      <a href="https://lukie.com.br" target="_blank" rel="noopener">lukie.com.br</a> &nbsp;•&nbsp;
+      <a href="https://linkedin.com/in/lucasbritomaia" target="_blank" rel="noopener">linkedin.com/in/lucasbritomaia</a>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

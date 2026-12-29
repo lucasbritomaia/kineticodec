@@ -1,0 +1,30 @@
+{
+  "project_number": "#003",
+  "repository_name": "kineticodec",
+  "display_name": "KinetiCodec",
+  "tagline": "Browser Universal Media, Image & RIFF-WAV Audio Batch Transcoder",
+  "created_by": "Lucas Brito Maia & Lukie Labs",
+  "portfolio_url": "https://lukie.com.br",
+  "linkedin_url": "https://linkedin.com/in/lucasbritomaia",
+  "replaces_commercial_software": "CloudConvert ($18/mo) & Zamzar Pro ($25/mo)",
+  "category": "Privacy-First Document & Media Studio",
+  "tech_stack": [
+    "Web Audio API",
+    "HTML5 Canvas Codec",
+    "RIFF PCM WAV Encoder",
+    "CRC32 PKZIP Builder",
+    "Vanilla CSS"
+  ],
+  "github_topics": [
+    "media-converter",
+    "audio-processing",
+    "wav-encoder",
+    "zip-builder",
+    "webp",
+    "local-first",
+    "lukie-labs"
+  ],
+  "license": "MIT",
+  "entry_html": "index.html",
+  "test_command": "npm test"
+}
